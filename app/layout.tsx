@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Senior Engineers | Coming Soon",
+  title: "Senior Engineer Website Coming Soon",
   description:
-    "Senior Engineers is building a professional chemical engineering platform. Website launching soon.",
+    "Senior Engineer chemical engineering website coming soon.",
 };
 
 export default function RootLayout({

@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --background: #e9edf0;
-  --foreground: #10252d;
-  --bg-0: #e9edf0;
-  --bg-1: #f8fafb;
-  --ink-0: #10252d;
-  --ink-1: #33525f;
-  --accent-0: #00a39a;
-  --accent-1: #1a6f8a;
-  --line-soft: rgba(16, 37, 45, 0.18);
-  --glass: rgba(255, 255, 255, 0.62);
+  --background: #07161c;
+  --foreground: #e8f7ff;
+  --bg-0: #07161c;
+  --bg-1: #0b232d;
+  --ink-0: #e8f7ff;
+  --ink-1: #93b3c1;
+  --accent-0: #31d8c7;
+  --accent-1: #1d8db1;
+  --line-soft: rgba(232, 247, 255, 0.22);
+  --glass: rgba(8, 28, 35, 0.62);
 }
 
 @theme inline {
@@ -22,7 +22,7 @@
 
 body {
   background:
-    radial-gradient(95% 70% at 50% 8%, #f6fcfb 0%, transparent 72%),
+    radial-gradient(95% 70% at 50% 8%, #10313d 0%, transparent 72%),
     linear-gradient(120deg, var(--bg-0), var(--bg-1));
   color: var(--foreground);
   font-family: var(--font-geist-sans), "Segoe UI", sans-serif;
@@ -261,5 +261,54 @@ body {
 @media (max-width: 640px) {
   .molecule-wrap {
     width: 188px;
+  }
+}
+
+.atom {
+  position: relative;
+  margin-inline: auto;
+  width: 160px;
+  aspect-ratio: 1;
+}
+
+.atom-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  background: var(--accent-0);
+  box-shadow: 0 0 0 7px rgba(49, 216, 199, 0.16);
+}
+
+.orbit {
+  position: absolute;
+  inset: 16px;
+  border-radius: 9999px;
+  border: 1px solid rgba(147, 179, 193, 0.45);
+}
+
+.orbit-one {
+  animation: spinAtom 8s linear infinite;
+}
+
+.orbit-two {
+  transform: rotate(60deg) scale(1.1, 0.72);
+  animation: spinAtom 9.5s linear infinite reverse;
+}
+
+.orbit-three {
+  transform: rotate(120deg) scale(0.9, 1.15);
+  animation: spinAtom 11s linear infinite;
+}
+
+@keyframes spinAtom {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
   }
 }
