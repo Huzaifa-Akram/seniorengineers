@@ -14,8 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Senior Engineer Website Coming Soon",
-  description:
-    "Senior Engineer chemical engineering website coming soon.",
+  description: "Senior Engineer chemical engineering website coming soon.",
 };
 
 export default function RootLayout({

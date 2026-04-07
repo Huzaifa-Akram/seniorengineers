@@ -37,14 +37,22 @@ body {
 }
 
 .chemical-glow {
-  background: radial-gradient(circle, rgba(0, 163, 154, 0.34) 0%, rgba(0, 163, 154, 0) 70%);
+  background: radial-gradient(
+    circle,
+    rgba(0, 163, 154, 0.34) 0%,
+    rgba(0, 163, 154, 0) 70%
+  );
   filter: blur(10px);
   animation: driftGlow 10s ease-in-out infinite alternate;
 }
 
 .chemical-ripple {
   border: 1px solid rgba(26, 111, 138, 0.16);
-  background: radial-gradient(circle at 50% 50%, rgba(0, 163, 154, 0.08), transparent 70%);
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(0, 163, 154, 0.08),
+    transparent 70%
+  );
 }
 
 .chemical-ripple-1 {
@@ -78,7 +86,11 @@ body {
 .lab-card {
   border: 1px solid var(--line-soft);
   background:
-    linear-gradient(150deg, rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.57)),
+    linear-gradient(
+      150deg,
+      rgba(255, 255, 255, 0.84),
+      rgba(255, 255, 255, 0.57)
+    ),
     linear-gradient(170deg, rgba(0, 163, 154, 0.13), rgba(26, 111, 138, 0.05));
   box-shadow:
     0 24px 45px rgba(16, 37, 45, 0.14),
@@ -264,51 +276,161 @@ body {
   }
 }
 
-.atom {
+.bottom-atom {
   position: relative;
-  margin-inline: auto;
-  width: 160px;
+  margin: 0 auto;
+  width: 184px;
   aspect-ratio: 1;
+  pointer-events: none;
+  animation: atomFloat 5.2s ease-in-out infinite;
 }
 
-.atom-core {
+.bottom-atom::before,
+.bottom-atom::after {
+  content: "";
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 16px;
-  height: 16px;
+  border-radius: 9999px;
+  border: 1px solid rgba(49, 216, 199, 0.35);
+  transform: translate(-50%, -50%);
+}
+
+.bottom-atom::before {
+  width: 120px;
+  height: 120px;
+  animation: pulseShell 3.6s ease-in-out infinite;
+}
+
+.bottom-atom::after {
+  width: 164px;
+  height: 164px;
+  opacity: 0.7;
+  animation: pulseShell 4.8s ease-in-out infinite reverse;
+}
+
+.bottom-atom-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 18px;
   transform: translate(-50%, -50%);
   border-radius: 9999px;
-  background: var(--accent-0);
-  box-shadow: 0 0 0 7px rgba(49, 216, 199, 0.16);
+  background: radial-gradient(circle at 35% 35%, #80fff6, var(--accent-0));
+  box-shadow:
+    0 0 0 10px rgba(49, 216, 199, 0.2),
+    0 0 30px rgba(49, 216, 199, 0.55);
 }
 
-.orbit {
+.bottom-atom-orbit {
   position: absolute;
-  inset: 16px;
+  left: 50%;
+  top: 50%;
+  width: 132px;
+  height: 132px;
+  transform: translate(-50%, -50%) rotate(var(--orbit-tilt)) scale(var(--orbit-scale-x), var(--orbit-scale-y));
   border-radius: 9999px;
-  border: 1px solid rgba(147, 179, 193, 0.45);
+  border: 1px solid rgba(170, 217, 233, 0.72);
 }
 
-.orbit-one {
-  animation: spinAtom 8s linear infinite;
+.bottom-electron {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  transform: rotate(0deg) translateX(66px) rotate(0deg);
+  border-radius: 9999px;
+  background: #8de8ff;
+  box-shadow:
+    0 0 8px rgba(141, 232, 255, 0.9),
+    0 0 18px rgba(29, 141, 177, 0.85);
+  animation: electronSpin var(--electron-speed) linear infinite;
 }
 
-.orbit-two {
-  transform: rotate(60deg) scale(1.1, 0.72);
-  animation: spinAtom 9.5s linear infinite reverse;
+.orbit-a {
+  --orbit-tilt: 0deg;
+  --orbit-scale-x: 1;
+  --orbit-scale-y: 0.72;
+  --electron-speed: 4.8s;
 }
 
-.orbit-three {
-  transform: rotate(120deg) scale(0.9, 1.15);
-  animation: spinAtom 11s linear infinite;
+.orbit-b {
+  --orbit-tilt: 58deg;
+  --orbit-scale-x: 1.08;
+  --orbit-scale-y: 0.68;
+  --electron-speed: 6.1s;
 }
 
-@keyframes spinAtom {
+.orbit-c {
+  --orbit-tilt: 124deg;
+  --orbit-scale-x: 0.94;
+  --orbit-scale-y: 1.03;
+  --electron-speed: 7s;
+}
+
+@keyframes electronSpin {
   from {
-    transform: rotate(0deg);
+    transform: rotate(0deg) translateX(66px) rotate(0deg);
   }
   to {
-    transform: rotate(360deg);
+    transform: rotate(360deg) translateX(66px) rotate(-360deg);
+  }
+}
+
+@keyframes pulseShell {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+}
+
+@keyframes atomFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@media (max-width: 640px) {
+  .bottom-atom {
+    width: 148px;
+  }
+
+  .bottom-atom-orbit {
+    width: 106px;
+    height: 106px;
+  }
+
+  .bottom-electron {
+    animation-name: electronSpinMobile;
+  }
+
+  .bottom-atom::before {
+    width: 96px;
+    height: 96px;
+  }
+
+  .bottom-atom::after {
+    width: 132px;
+    height: 132px;
+  }
+}
+
+@keyframes electronSpinMobile {
+  from {
+    transform: rotate(0deg) translateX(53px) rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg) translateX(53px) rotate(-360deg);
   }
 }
